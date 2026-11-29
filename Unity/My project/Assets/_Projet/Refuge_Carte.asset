@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 333707ad2ff31834782707ad7e072931, type: 3}
+  m_Name: Refuge_Carte
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::ShroomWitch.TerrainMapSettings
+  colorMapPath: ../../Terrain/Concept.png
+  heightMapPath: ../../Terrain/Concept_carte_elevation.png
+  mapWidth: 750
+  seed: 1
+  zones:
+  - name: Prairie
+    mapColor:
+      serializedVersion: 2
+      rgba: 4283216162
+    kind: 0
+    groundLayer: 0
+  - name: Champ de hautes herbes
+    mapColor:
+      serializedVersion: 2
+      rgba: 4278252287
+    kind: 0
+    groundLayer: 1
+  - name: "For\xEAt / grand arbre"
+    mapColor:
+      serializedVersion: 2
+      rgba: 4278992408
+    kind: 1
+    groundLayer: 2
+  - name: Chemin
+    mapColor:
+      serializedVersion: 2
+      rgba: 4283923129
+    kind: 2
+    groundLayer: 3
+  - name: Roche
+    mapColor:
+      serializedVersion: 2
+      rgba: 4286545791
+    kind: 4
+    groundLayer: 4
+  - name: Eau
+    mapColor:
+      serializedVersion: 2
+      rgba: 4293435904
+    kind: 3
+    groundLayer: 5
+  - name: "Point sp\xE9cial"
+    mapColor:
+      serializedVersion: 2
+      rgba: 4279566472
+    kind: 5
+    groundLayer: 3
+  relief:
+    resolution: 1025
+    heightAtBlack: 0
+    heightAtWhite: 50
+    smoothing: 8
+    bumpHeight: 0.6
+    bumpSize: 30
+  ground:
+    resolution: 1024
+    blendDistance: 1
+    slopeLayer: 4
+    slopeAngles: {x: 32, y: 45}
+    layers:
+    - name: Herbe
+      terrainLayer: {fileID: 0}
+      placeholderColor: {r: 0.42, g: 0.62, b: 0.27, a: 1}
+      tileSize: 4
+    - name: Herbe haute
+      terrainLayer: {fileID: 0}
+      placeholderColor: {r: 0.55, g: 0.6, b: 0.25, a: 1}
+      tileSize: 4
+    - name: Sous-bois
+      terrainLayer: {fileID: 0}
+      placeholderColor: {r: 0.25, g: 0.33, b: 0.17, a: 1}
+      tileSize: 4
+    - name: Terre
+      terrainLayer: {fileID: 0}
+      placeholderColor: {r: 0.52, g: 0.38, b: 0.25, a: 1}
+      tileSize: 3
+    - name: Roche
+      terrainLayer: {fileID: 0}
+      placeholderColor: {r: 0.5, g: 0.49, b: 0.47, a: 1}
+      tileSize: 5
+    - name: Vase
+      terrainLayer: {fileID: 0}
+      placeholderColor: {r: 0.36, g: 0.33, b: 0.24, a: 1}
+      tileSize: 4
+  water:
+    minArea: 4
+    shorePercentile: 0.25
+    surfaceBelowShore: 0.3
+    edgeDepth: 0.4
+    bedSlope: 0.35
+    maxCarveDepth: 2.5
+    bankWidth: 4
+    bankSlope: 0.25
+    meshCellSize: 2
+    material: {fileID: 0}
+    placeholderColor: {r: 0.18, g: 0.45, b: 0.62, a: 0.72}
+  trees:
+    singleTreeMaxArea: 120
+    minTreeArea: 2
+    forestSpacing: 7
+    clearance: 2.5
+    scaleRange: {x: 0.8, y: 1.25}
+    viewDistance: 800
+    singleTreePrefab: {fileID: 0}
+    forestTreePrefabs: []
+  rocks:
+    maxArea: 150
+    minArea: 1
+    spacing: 2.2
+    sizeRange: {x: 0.8, y: 1.8}
+    sink: 0.25
+    maxTilt: 10
+    prefab: {fileID: 0}
+  landmarks:
+    minArea: 2
+    buildingMinSize: 6
+    flattenMargin: 3
+    flattenBlend: 8
+    createPlaceholders: 1
+    buildingHeight: 4
+    markerHeight: 2.5
+    markerWidth: 0.3
+  terrainName: Refuge
+  outputFolder: Assets/_Projet/Terrains/Refuge
+  placeholderFolder: Assets/_Projet/Terrains/Provisoire
