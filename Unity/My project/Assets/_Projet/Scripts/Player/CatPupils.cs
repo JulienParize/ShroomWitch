@@ -33,19 +33,19 @@ namespace ShroomWitch
 
         [Header("Forme")]
         [Tooltip("Hauteur de la pupille, par rapport à la hauteur de l'œil.")]
-        [SerializeField, Range(0.1f, 1f)] private float heightRatio = 0.72f;
+        [SerializeField, Range(0.1f, 1f)] private float pupilHeightRatio = 0.647f;
 
         [Tooltip("Largeur de la pupille par rapport à la hauteur de l'œil : fente fine (X) et pupille dilatée (Y).")]
         [SerializeField] private Vector2 widthRatio = new Vector2(0.07f, 0.35f);
 
         [Tooltip("0 = fente fine, 1 = pupille bien ronde (dilatée, comme dans le noir ou quand on est surpris).")]
-        [SerializeField, Range(0f, 1f)] private float dilation = 0.53f;
+        [SerializeField, Range(0f, 1f)] private float pupilDilation = 0.468f;
 
         [Tooltip("Rapidité avec laquelle la pupille s'élargit ou s'affine.")]
         [SerializeField, Min(0.1f)] private float dilationSharpness = 6f;
 
         [Tooltip("Décollement de la pupille au-dessus de l'œil, par rapport à la hauteur de l'œil (évite qu'elle clignote dans la surface).")]
-        [SerializeField, Range(0f, 0.1f)] private float surfaceOffsetRatio = 0.04f;
+        [SerializeField, Range(0f, 0.1f)] private float surfaceLiftRatio = 0.04f;
 
         [Tooltip("Matériau des pupilles. Si vide, on copie celui des yeux en noir.")]
         [SerializeField] private Material material = null;
@@ -55,7 +55,7 @@ namespace ShroomWitch
 
         [Header("Placement")]
         [Tooltip("Décale les pupilles au repos, en degrés. X : vers le nez (positif = plus rapprochées, négatif = plus écartées). Y : vers le haut (positif) ou le bas (négatif).")]
-        [SerializeField] private Vector2 restOffset = new Vector2(8f, 0f);
+        [SerializeField] private Vector2 pupilRestOffset = new Vector2(30f, 0f);
 
         [Header("Regard")]
         [Tooltip("Cible à regarder (ennemi, objet…). Vide : la sorcière regarde devant elle.")]
@@ -68,7 +68,7 @@ namespace ShroomWitch
         [SerializeField, Min(0.1f)] private float lookSharpness = 14f;
 
         [Tooltip("Petits mouvements au hasard des yeux, en degrés (0 = aucun).")]
-        [SerializeField, Range(0f, 10f)] private float saccadeAngle = 0f;
+        [SerializeField, Range(0f, 10f)] private float saccadeMaxAngle = 0f;
 
         [Tooltip("Temps minimal (X) et maximal (Y) entre deux petits mouvements, en secondes.")]
         [SerializeField] private Vector2 saccadeInterval = new Vector2(0.6f, 2.5f);
@@ -109,8 +109,8 @@ namespace ShroomWitch
         /// <summary>0 = fente fine, 1 = pupille ronde.</summary>
         public float Dilation
         {
-            get => dilation;
-            set => dilation = Mathf.Clamp01(value);
+            get => pupilDilation;
+            set => pupilDilation = Mathf.Clamp01(value);
         }
 
         /// <summary>Regarde un point du monde (jusqu'au prochain LookAhead ou LookTarget).</summary>
@@ -147,7 +147,7 @@ namespace ShroomWitch
                 return;
             }
 
-            currentDilation = dilation;
+            currentDilation = pupilDilation;
             CreatePupils();
             for (int eye = 0; eye < EyeCount; eye++)
             {
@@ -178,7 +178,7 @@ namespace ShroomWitch
 
             float deltaTime = Time.deltaTime;
             UpdateSaccade();
-            currentDilation = Mathf.Lerp(currentDilation, dilation, 1f - Mathf.Exp(-dilationSharpness * deltaTime));
+            currentDilation = Mathf.Lerp(currentDilation, pupilDilation, 1f - Mathf.Exp(-dilationSharpness * deltaTime));
             bool eyesClosed = eyeBlink != null && eyeBlink.isActiveAndEnabled && eyeBlink.IsClosed;
 
             for (int eye = 0; eye < EyeCount; eye++)
@@ -350,12 +350,12 @@ namespace ShroomWitch
         // De temps en temps, le regard bouge un tout petit peu, comme de vrais yeux.
         private void UpdateSaccade()
         {
-            if (saccadeAngle <= 0f || Time.time < nextSaccadeTime)
+            if (saccadeMaxAngle <= 0f || Time.time < nextSaccadeTime)
             {
                 return;
             }
 
-            Vector2 offset = Random.insideUnitCircle * saccadeAngle;
+            Vector2 offset = Random.insideUnitCircle * saccadeMaxAngle;
             saccade = Quaternion.Euler(offset.y, offset.x, 0f);
             nextSaccadeTime = Time.time + Random.Range(saccadeInterval.x, saccadeInterval.y);
         }
@@ -388,9 +388,9 @@ namespace ShroomWitch
             }
 
             float eyeHeight = EyeHeight(eye, up);
-            float halfHeight = eyeHeight * heightRatio * 0.5f;
+            float halfHeight = eyeHeight * pupilHeightRatio * 0.5f;
             float halfWidth = eyeHeight * Mathf.Lerp(widthRatio.x, widthRatio.y, currentDilation) * 0.5f;
-            float lift = eyeHeight * surfaceOffsetRatio;
+            float lift = eyeHeight * surfaceLiftRatio;
             Vector3 pupilUp = Vector3.ProjectOnPlane(up, normal).normalized;
             Vector3 pupilRight = Vector3.Cross(pupilUp, normal);
 
@@ -437,10 +437,10 @@ namespace ShroomWitch
             Vector3 direction = forward;
             if (towardNose.sqrMagnitude > 1e-8f)
             {
-                direction = Vector3.RotateTowards(direction, towardNose.normalized, restOffset.x * Mathf.Deg2Rad, 0f);
+                direction = Vector3.RotateTowards(direction, towardNose.normalized, pupilRestOffset.x * Mathf.Deg2Rad, 0f);
             }
 
-            return Vector3.RotateTowards(direction, up, restOffset.y * Mathf.Deg2Rad, 0f).normalized;
+            return Vector3.RotateTowards(direction, up, pupilRestOffset.y * Mathf.Deg2Rad, 0f).normalized;
         }
 
         private Vector3 EyeCenter(int eye)
