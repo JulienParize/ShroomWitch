@@ -184,6 +184,8 @@ namespace ShroomWitch
             capsule.stepOffset = Mathf.Min(capsule.height * StepOffsetRatio, capsule.height - 2f * capsule.radius);
 
             player.AddComponent<PlayerMovement>();
+            player.AddComponent<EyeBlink>();
+            player.AddComponent<CatPupils>();
             return player;
         }
 
