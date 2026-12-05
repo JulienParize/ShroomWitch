@@ -186,6 +186,7 @@ namespace ShroomWitch
             player.AddComponent<PlayerMovement>();
             player.AddComponent<EyeBlink>();
             player.AddComponent<CatPupils>();
+            player.AddComponent<TailMotion>();
             return player;
         }
 
